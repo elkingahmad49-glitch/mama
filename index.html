@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mamak Yusuf – Kue Bolu Rumahan</title>
+  <meta name="description" content="Mamak Yusuf menjual kue bolu rumahan lezat: pandan, cokelat, keju, dan banyak rasa lainnya. Pesan via WhatsApp & Instagram.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ungu-700:#6a0dad;
+      --ungu-600:#7a1bd1;
+      --ungu-500:#8b2fea;
+      --ungu-400:#a463f1;
+      --ungu-100:#f2e9fc;
+      --abu-100:#f8f8fb;
+      --teks:#2b2b3c;
+      --putih:#ffffff;
+      --hijau:#10b981;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Apple Color Emoji","Segoe UI Emoji";color:var(--teks);background:var(--abu-100)}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Header */
+    .header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid #eee}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+    .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .brand .logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--ungu-600),var(--ungu-400));display:grid;place-items:center;color:#fff;font-weight:700}
+    .nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    .nav a{font-weight:600}
+
+    /* Hero */
+    .hero{background:linear-gradient(135deg,var(--ungu-700),#9b4dca);color:#fff}
+    .hero .content{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center;padding:64px 0}
+    .hero h1{font-size:42px;line-height:1.2;margin:0 0 12px}
+    .hero p{opacity:.95;margin:0 0 20px}
+    .badges{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 28px}
+    .badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:8px 12px;border-radius:999px;font-size:13px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;font-weight:700;border:2px solid transparent}
+    .btn-primary{background:#fff;color:var(--ungu-700)}
+    .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+    .hero .image{position:relative}
+    .hero .image img{border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+
+    /* Section title */
+    .section{padding:72px 0}
+    .section h2{font-size:30px;margin:0 0 10px}
+    .section p.lead{opacity:.8;margin:0 0 24px}
+
+    /* Menu grid */
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:#fff;border:1px solid #eee;border-radius:16px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+    .card .photo{aspect-ratio:4/3;overflow:hidden}
+    .card .photo img{width:100%;height:100%;object-fit:cover}
+    .card .body{padding:16px}
+    .price{color:var(--ungu-700);font-weight:700}
+
+    /* Steps */
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .step{background:var(--ungu-100);border:1px dashed var(--ungu-400);padding:16px;border-radius:14px}
+    .step b{color:var(--ungu-700)}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .gallery img{border-radius:12px;aspect-ratio:1/1;object-fit:cover}
+
+    /* Testimonial */
+    .quote{background:#fff;border-left:6px solid var(--ungu-500);padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+
+    /* Contact */
+    .contact{background:linear-gradient(180deg,var(--ungu-100),#fff);border-top:1px solid #eee}
+    .contact .box{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}
+    .contact .card{height:100%}
+    .soc{display:flex;gap:12px;margin-top:12px}
+    .btn-wa{background:var(--hijau);color:#fff}
+
+    /* Footer */
+    footer{padding:28px 0;border-top:1px solid #eee;color:#65657a}
+
+    /* Responsive */
+    @media (max-width:960px){
+      .hero .content, .contact .box{grid-template-columns:1fr}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(3,1fr)}
+    }
+    @media (max-width:640px){
+      .grid{grid-template-columns:1fr}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+      .hero h1{font-size:32px}
+      .nav ul{display:none}
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="wrap nav">
+      <div class="brand">
+        <div class="logo">MY</div>
+        <a href="#home" aria-label="Mamak Yusuf" style="font-size:18px">Mamak Yusuf</a>
+      </div>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#pesan">Cara Pesan</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="wrap content">
+      <div>
+        <h1>Kue Bolu Rumahan<br/>Lembut, Wangi, dan Selalu Fresh</h1>
+        <p>Spesialis bolu: pandan, cokelat, keju, dan varian musiman. Dibuat harian dengan bahan berkualitas, cocok untuk arisan, hantaran, dan camilan keluarga.</p>
+        <div class="badges">
+          <span class="badge">100% Fresh Baked</span>
+          <span class="badge">Halal</span>
+          <span class="badge">Pre‑Order H+0/H+1</span>
+        </div>
+        <div class="cta">
+          <!-- Ganti nomor WA di href berikut -->
+          <a class="btn btn-primary" href="https://wa.me/6285277722321?text=Halo%20Mamak%20Yusuf%2C%20saya%20ingin%20pesan%20kue%20bolu." target="_blank" rel="noopener">Pesan via WhatsApp</a>
+          <!-- Ganti username IG di href berikut -->
+          <a class="btn btn-ghost" href="https://www.instagram.com/saprina_darmayanti?igsh=c3NkdnhmaWluMzEx" target="_blank" rel="noopener">Lihat Instagram</a>
+        </div>
+      </div>
+      <div class="image">
+        <!-- Gambar stok: bebas diganti foto asli -->
+        <img src="stok.jpg" alt="Kue bolu lembut" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section id="menu" class="section">
+    <div class="wrap">
+      <h2>Menu & Harga</h2>
+      <p class="lead">Harga terbaik untuk kualitas premium. Bisa request ukuran dan topping.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="photo"><img src="pandan.jpg" alt="Bolu Pandan" loading="lazy"></div>
+          <div class="body">
+            <h3>Bolu Pandan</h3>
+            <p>Wangi pandan alami, tekstur lembut.</p>
+            <p class="price">Rp 55.000</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="coklat.jpg" alt="Bolu Cokelat" loading="lazy"></div>
+          <div class="body">
+            <h3>Bolu Cokelat</h3>
+            <p>Kaya cokelat, manis seimbang.</p>
+            <p class="price">Rp 58.000</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="keju.jpg" alt="Bolu Keju" loading="lazy"></div>
+          <div class="body">
+            <h3>Bolu Keju</h3>
+            <p>Keju melimpah, gurih dan legit.</p>
+            <p class="price">Rp 62.000</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="marbel.jpg" loading="lazy"></div>
+          <div class="body">
+            <h3>Bolu Marble</h3>
+            <p>Pola marmer cantik, rasa vanilla‑cokelat.</p>
+            <p class="price">Rp 60.000</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="lapis.jpg" loading="lazy"></div>
+          <div class="body">
+            <h3>Bolu Lapis</h3>
+            <p>Berlayer rapi untuk acara spesial.</p>
+            <p class="price">Rp 75.000</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="photo"><img src="spesial.jpg" alt="Bolu Spesial" loading="lazy"></div>
+          <div class="body">
+            <h3>Bolu Spesial</h3>
+            <p>Custom rasa & topping sesuai pesanan.</p>
+            <p class="price">Mulai Rp 70.000</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERI -->
+  <section id="galeri" class="section" style="padding-top:32px">
+    <div class="wrap">
+      <h2>Galeri</h2>
+      <p class="lead">Dokumentasi kue bolu favorit pelanggan.</p>
+      <div class="gallery" aria-label="Galeri foto kue bolu">
+        <img src="IMG-20240927-WA0011.jpg" alt="Bolu gulung" loading="lazy">
+        <img src="IMG-20240927-WA0014.jpg" alt="Bolu kukus" loading="lazy">
+      
+      </div>
+    </div>
+  </section>
+
+  <!-- CARA PESAN -->
+  <section id="pesan" class="section" style="padding-top:32px">
+    <div class="wrap">
+      <h2>Cara Pesan</h2>
+      <p class="lead">Mudah dan cepat. Pesanan dibuat setelah konfirmasi.</p>
+      <div class="steps">
+        <div class="step"><b>1. Hubungi</b><br/>Klik tombol WhatsApp/Instagram dan sampaikan varian, ukuran, dan tanggal ambil.</div>
+        <div class="step"><b>2. Konfirmasi</b><br/>Kami konfirmasi ketersediaan & total. DP opsional untuk pesanan besar.</div>
+        <div class="step"><b>3. Ambil/Kirim</b><br/>Ambil di lokasi atau minta kurir (ongkir menyusul).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI & KONTAK -->
+  <section id="kontak" class="section contact">
+    <div class="wrap box">
+      <article class="card">
+        <div class="body">
+          <h2>Apa Kata Pelanggan</h2>
+          <div class="quote" style="margin-top:12px">
+            “Bolunya lembut dan wangi. Anak‑anak suka banget! Pesan H‑1, besok pagi sudah jadi.” – <b>raja afdhal </b>
+          </div>
+          <div class="quote" style="margin-top:12px">
+            “Favorit saya cokelat. Toppingnya banyak, harganya ramah kantong.” – <b>kaisar ahmad</b>
+          </div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="body">
+          <h2>Kontak & Pemesanan</h2>
+          <p>Jam pelayanan: Senin–Sabtu 08.00–17.00 WIB</p>
+          <div class="soc">
+            <!-- Ganti nomor WA & IG sesuai usaha -->
+            <a class="btn btn-wa" href="https://wa.me/6285277722321?text=Halo%20Mamak%20Yusuf%2C%20saya%20ingin%20pesan%20kue%20bolu." target="_blank" rel="noopener">WhatsApp</a>
+            <a class="btn" style="background:var(--ungu-600);color:#fff" href="https://www.instagram.com/saprina_darmayanti?igsh=c3NkdnhmaWluMzEx" target="_blank" rel="noopener">Instagram</a>
+          </div>
+          <div style="margin-top:12px;font-size:14px;color:#646488">jln.tgk abdullah ali,ulee kareng,ceurih</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
+      <div>© <span id="year"></span> Mamak Yusuf. Semua Hak Dilindungi.</div>
+      <div style="opacity:.75">Bolu rumahan • Fresh baked daily</div>
+    </div>
+  </footer>
+
+  <script>
+    // Tahun otomatis di footer
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
